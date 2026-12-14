@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Ahmad Jarad · Full-stack engineer</title>
+<meta name="claude:search" content="A 3D portfolio for a full-stack .NET and Angular engineer, built from real screenshots of his projects. Scrolling moves a camera forward through a bright studio where each project is a deck of floating screens that come forward one at a time, each with a caption; clicking a screen opens it full size. The page tint follows each project's own colour, and it switches between English and Arabic.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ahmad Jarad builds Arabic-first platforms in .NET and Angular: Itqan and IPM with Raad, client systems in Syria and the Gulf, Android apps and real-time systems. Walk through the real screens.">
+<meta name="theme-color" content="#eceef1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<a class="skip" href="#start" data-t="skip">Skip to content</a>
+
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<div id="loader" role="status"><span class="bar" aria-hidden="true"><i></i></span><span data-t="loading">Loading the screens</span></div>
+
+<header class="top">
+  <a class="mark" href="#start"><b>AJ</b><span>Ahmad Jarad</span></a>
+  <nav class="rail" aria-label="Sections"><ol id="rail"></ol></nav>
+  <button id="lang" class="lang" type="button">عربي</button>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</header>
+
+<main id="story"></main>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screen" hidden>
+  <button type="button" class="lb-close" id="lb-close" aria-label="Close">✕</button>
+  <button type="button" class="lb-nav prev" id="lb-prev" aria-label="Previous screen">‹</button>
+  <figure>
+    <img id="lb-img" alt="">
+    <figcaption><span id="lb-count"></span><span id="lb-cap"></span></figcaption>
+  </figure>
+  <button type="button" class="lb-nav next" id="lb-next" aria-label="Next screen">›</button>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
