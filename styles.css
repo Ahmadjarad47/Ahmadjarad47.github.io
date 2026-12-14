@@ -71,7 +71,7 @@ button { font: inherit; color: inherit; }
 .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); transition: background .8s, box-shadow .8s; }
 h1, h2 { margin: 0; font-family: var(--display); font-weight: 800; line-height: 1.02; letter-spacing: -.025em; }
 :root[lang="ar"] h1, :root[lang="ar"] h2 { line-height: 1.28; letter-spacing: 0; font-weight: 700; }
-h1 { font-size: clamp(50px, 7vw, 108px); background: linear-gradient(180deg, #fff 30%, #a9b0bd); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+h1 { font-size: clamp(38px, 4.4vw, 66px); line-height: 1.06; background: linear-gradient(180deg, #fff 30%, #a9b0bd); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
 h2 { font-size: clamp(36px, 4.6vw, 64px); }
 h2.long { font-size: clamp(28px, 3.1vw, 44px); line-height: 1.1; }
 .sub { margin: 10px 0 14px; font: 600 clamp(17px, 1.5vw, 20px)/1.35 var(--display); color: var(--ink); }
@@ -162,7 +162,7 @@ p { margin: 0 0 14px; }
   .frame { align-items: flex-end; padding: 0 var(--pad) 18px; }
   .panel, .hero .panel { width: 100%; max-height: 54vh; overflow: hidden; }
   .hero .panel { max-height: 64vh; }
-  h1 { font-size: clamp(42px, 12vw, 64px); }
+  h1 { font-size: clamp(30px, 8.6vw, 42px); }
   h2 { font-size: clamp(30px, 8.4vw, 42px); }
   h2.long { font-size: clamp(23px, 6.4vw, 32px); }
   .sub { margin: 6px 0 8px; font-size: 16px; }

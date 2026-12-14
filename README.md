@@ -1,7 +1,7 @@
 # Ahmad Jarad · Portfolio
 
-A 3D walk through real screens of the platforms I build: Itqan and IPM with Raad, client systems in Syria and the Gulf, and my own products.
+I build the software businesses run on: factory planning, online stores, clinic booking, project approvals and mobile apps, Arabic first.
 
-Live: https://ahmadjarad47.github.io
+Walk through 13 real systems, screen by screen: https://ahmadjarad47.github.io (Arabic: https://ahmadjarad47.github.io/ar/)
 
-Every screen was captured from a live site or from the running app with demo data. Built with Three.js; English and Arabic.
+Every screen comes from a live site or from the running system filled with demo data.
