@@ -190,28 +190,33 @@ async function boot() {
     world = createWorld($("#world"), { mobile, reduce });
     world.setRTL(ui[lang].dir === "rtl");
     const meta = scenes.map((s) => ({
-      id: s.id, type: s.type, accent: s.accent,
+      id: s.id, type: s.type, accent: s.accent, title: s.type === "redacted" ? { en: "Classified", ar: "سرّي" } : s.en.title ? { en: s.en.title, ar: s.ar.title } : null,
       shots: s.type === "deck" ? s.list.slice(0, stepsOf(s)) : null,
       layers: s.type === "layers" ? s.en.layers.map((l, k) => ({ en: l[0], ar: s.ar.layers[k][0] })) : null,
       cards: s.type === "redacted" ? s.en.cards.map((c, k) => ({ en: { title: c[0], chips: c[2] }, ar: { title: s.ar.cards[k][0], chips: s.ar.cards[k][2] } })) : null,
     }));
     const ready = world.build(meta, lang);
     let last = "";
-    world.onAccent((c) => { const hex = "#" + c.getHexString(); if (hex !== last) { last = hex; document.documentElement.style.setProperty("--accent", hex); } });
+    // text accent: the project colour, lifted so it reads on the dark ground
+    const hsl = {}, lit = c0 => { c0.getHSL(hsl); return "#" + c0.clone().setHSL(hsl.h, Math.min(hsl.s, .8), Math.max(hsl.l, .66)).getHexString(); };
+    world.onAccent((c) => { const hex = lit(c); if (hex !== last) { last = hex; document.documentElement.style.setProperty("--accent", hex); } });
     world.start(); onScroll(true);
     $("#loader .bar i").style.width = "60%";
     await Promise.race([ready, new Promise((r) => setTimeout(r, 6000))]);
     $("#loader .bar i").style.width = "100%";
     document.addEventListener("visibilitychange", () => (document.hidden ? world.pause() : lb.hidden && world.resume()));
-    $("#world").addEventListener("webglcontextlost", (e) => { e.preventDefault(); world.pause(); document.documentElement.classList.add("no-webgl"); });
+    // a lost GPU context usually comes back; fall back to the plain gallery only if it does not
+    let lostTimer = 0;
+    $("#world").addEventListener("webglcontextlost", (e) => { e.preventDefault(); world.pause(); lostTimer = setTimeout(() => document.documentElement.classList.add("no-webgl"), 5000); });
+    $("#world").addEventListener("webglcontextrestored", () => { clearTimeout(lostTimer); document.documentElement.classList.remove("no-webgl"); world.resume(); });
     if (!coarse) addEventListener("pointermove", (e) => {
       world.setPointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
-      document.body.style.cursor = !e.target.closest("a,button,.panel,.top") && world.pick(e.clientX, e.clientY) ? "zoom-in" : "";
+      const hit = !e.target.closest("a,button,.panel,.top") && world.pick(e.clientX, e.clientY, true); document.body.style.cursor = hit ? (hit.type === "shot" ? "zoom-in" : "pointer") : "";
     }, { passive: true });
     addEventListener("click", (e) => {
       if (!lb.hidden || e.target.closest("a,button,.panel,.top,.lightbox")) return;
       const p = world.pick(e.clientX, e.clientY); if (!p) return;
-      if (p.type === "shot") openLightbox(p.scene, p.step); else goTo(p.scene, 0);
+      if (p.type === "shot") openLightbox(p.si, p.step); else if (p.type === "step") goTo(p.si, p.step); else goTo(p.si, 0);
     });
   } catch (err) {
     console.error(err); document.documentElement.classList.add("no-webgl");
