@@ -31,14 +31,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=a641335c">
+<link rel="stylesheet" href="styles.css?v=f885a073">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="name" href="#main">Ahmad Jarad</a>
-  <nav aria-label="Sections"><a href="#work">Work</a><a href="#method">How I work</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#work">Work</a><a class="yt-nav" href="#youtube"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg>YouTube</a><a href="#method">How I work</a><a href="#contact">Contact</a></nav>
   <div class="tools"><a class="lang" href="ar/" lang="ar" hreflang="ar">عربي</a><button type="button" class="round" id="theme" aria-label="Switch light or dark theme"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></g></svg></button></div>
 </div></header>
 
@@ -47,7 +47,7 @@
   <h1>I build the software your business runs on</h1>
   <div class="hero-side">
     <p class="lead">Factories plan production, stores take payments, labs deliver results and teams sign off decisions on systems I built. Most of them speak Arabic first, and every screen on this page is real.</p>
-    <div class="btns"><a class="btn main" href="#contact">Let&#39;s talk</a><a class="btn" href="https://github.com/Ahmadjarad47/Ahmadjarad47/raw/main/docs/Ahmad_Jarad_CV.pdf" target="_blank" rel="noopener">Download my CV</a></div>
+    <div class="btns"><a class="btn main" href="#contact">Let&#39;s talk</a><a class="btn" href="#youtube"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg>My YouTube channel</a><a class="btn" href="https://github.com/Ahmadjarad47/Ahmadjarad47/raw/main/docs/Ahmad_Jarad_CV.pdf" target="_blank" rel="noopener">Download my CV</a></div>
   </div>
 </section>
 
@@ -67,6 +67,24 @@
   </div>
   <div class="stage"><img src="shots/sm/rawaq-02-configurator-3d-walnut.webp" alt="3D door configurator: colour step with AI delivery estimate" width="1800" height="1125" class="on" fetchpriority="high"><img src="shots/sm/jawhara-01-home.webp" alt="Storefront home with hero slider, search and category menu" width="1800" height="1125" loading="lazy"><img src="shots/sm/medical-05-tests-catalog.webp" alt="Medical tests directory with search and category filters" width="1800" height="1125" loading="lazy"><img src="shots/sm/safarplus-02-company-dashboard.webp" alt="Transport company dashboard with daily revenue and weekly trip activity" width="1800" height="1125" loading="lazy"><img src="shots/sm/ipm-02-kanban-board.webp" alt="Task board whose columns follow the workflow the manager designed" width="1800" height="1125" loading="lazy"></div>
 </section>
+
+<section class="yt wrap" id="youtube" aria-labelledby="yt-h"><div class="yt-box">
+  <div class="yt-text">
+    <p class="yt-who"><img src="shots/yt/avatar.webp" alt="" width="176" height="176" loading="lazy"><span><bdi>Algorithm Bytes</bdi><small>My YouTube channel</small></span></p>
+    <h2 id="yt-h">I also teach it, in Arabic</h2>
+    <p class="lead">On Algorithm Bytes I build complete projects in front of you, step by step, from the empty folder to a working product. The lessons are free and in Arabic.</p>
+    <dl class="stats"><div><dt>subscribers</dt><dd><bdi>2,000+</bdi></dd></div><div><dt>videos</dt><dd><bdi>230+</bdi></dd></div><div><dt>every lesson</dt><dd><bdi>Free</bdi></dd></div></dl>
+    <div class="btns"><a class="btn main" href="https://youtube.com/@algorithmbytes" target="_blank" rel="noopener"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg>Watch the channel</a><a class="btn" href="https://youtube.com/@algorithmbytes?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></div>
+  </div>
+  <div class="yt-courses">
+    <a href="https://www.youtube.com/playlist?list=PLroxM4FSDWG3F0F51Ov6a2LcTulpMkv1Y" target="_blank" rel="noopener">
+      <span class="yt-thumb"><img src="shots/yt/shop.webp" alt="" width="640" height="360" loading="lazy"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg></span>
+      <b>Build a complete online store</b><small>183 lessons</small></a>
+    <a href="https://www.youtube.com/playlist?list=PLroxM4FSDWG3CFyKNsd17fN8pgoFfNiHR" target="_blank" rel="noopener">
+      <span class="yt-thumb"><img src="shots/yt/chat.webp" alt="" width="640" height="360" loading="lazy"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg></span>
+      <b>Build a real-time chat app</b><small>20 videos</small></a>
+  </div>
+</div></section>
 
 <section class="work wrap" id="work" aria-labelledby="work-h">
   <h2 id="work-h">Selected work</h2>

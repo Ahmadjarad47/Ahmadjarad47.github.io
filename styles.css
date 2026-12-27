@@ -95,6 +95,30 @@ h1 { font-size: clamp(40px, 6.200vw, 80px); line-height: 1.03; }
 .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s var(--ease); }
 .stage img.on { opacity: 1; }
 
+/* ---------- youtube: an inverted block so it stands out in both themes ---------- */
+.play { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.btn .play { margin-inline-end: 8px; }
+.top nav .yt-nav { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 600; }
+.yt { padding-block-start: clamp(72px, 9vw, 120px); }
+.yt-box { --bg: var(--ink); --text-muted: var(--silver); --primary: var(--white); --primary-hover: #ffffff; --primary-contrast: var(--ink); --border-strong: #4a5058; --surface: var(--graphite);
+  display: grid; grid-template-columns: 5fr 6fr; gap: 40px 56px; align-items: center; background: var(--band); color: var(--white); border-radius: 24px; padding: clamp(24px, 4.500vw, 56px); }
+.yt-text { display: grid; gap: 20px; justify-items: start; }
+.yt-who { display: flex; align-items: center; gap: 14px; margin: 0; font-weight: 600; font-size: 18px; line-height: 1.4; }
+.yt-who img { width: 60px; height: 60px; border-radius: 50%; }
+.yt-who small { display: block; color: var(--silver); font-weight: 400; font-size: 14px; }
+.yt .stats { margin: 0; }
+.yt-box .btn:hover { background: var(--graphite); border-color: var(--silver); }
+.yt-box .btn.main:hover { background: #ffffff; }
+.yt-box :focus-visible { outline-color: var(--white); }
+.yt-courses { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.yt-courses a { display: grid; gap: 4px; align-content: start; text-decoration: none; }
+.yt-courses b { font-weight: 600; font-size: 17px; line-height: 1.5; }
+.yt-courses small { color: var(--silver); font-size: 14px; }
+.yt-thumb { position: relative; display: block; border-radius: var(--radius); overflow: hidden; margin-block-end: 8px; border: 1px solid #4a5058; }
+.yt-thumb img { width: 100%; transition: transform .4s var(--ease); }
+.yt-courses a:hover img { transform: scale(1.04); }
+.yt-thumb .play { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; padding: 15px; border-radius: 50%; background: rgba(17, 19, 21, .85); color: var(--white); }
+
 /* ---------- work ---------- */
 .work { padding-block-start: clamp(88px, 11vw, 152px); }
 .case { display: grid; grid-template-columns: 4fr 8fr; gap: 28px 56px; padding-block: clamp(40px, 5vw, 72px); border-block-end: 1px solid var(--border-strong); }
@@ -169,7 +193,7 @@ body:has(dialog[open]) { overflow: hidden; }
 figcaption { margin-block-start: 10px; color: var(--text-muted); font-size: 16px; }
 
 @media (max-width: 900px) {
-  .hero, .pick, .case, .covered { grid-template-columns: minmax(0, 1fr); }
+  .hero, .pick, .case, .covered, .yt-box { grid-template-columns: minmax(0, 1fr); }
   .stage { order: -1; }
   .method ol { grid-template-columns: 1fr; gap: 24px; margin-block-start: 36px; }
   .row { grid-template-columns: 120px 1fr; gap: 6px 18px; }
@@ -178,7 +202,8 @@ figcaption { margin-block-start: 10px; color: var(--text-muted); font-size: 16px
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 40px); }
   .top .wrap { gap: 16px; min-height: 60px; }
-  .top nav a:not(:last-child) { display: none; }
+  .top nav a:not(:last-child):not(.yt-nav) { display: none; }
+  .yt-courses { grid-template-columns: minmax(0, 1fr); }
   .row > p { font-size: 15px; line-height: 1.55; }
   .shot-tag { inset-block-end: 8px; inset-inline-end: 8px; font-size: 14px; padding: 5px 10px; }
   .stats { gap: 14px 28px; }

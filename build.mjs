@@ -22,6 +22,24 @@ const PICK = [
   { en: "A transport company", ar: "شركة نقل", id: "safarplus", shot: "safarplus/02-company-dashboard.jpg" },
   { en: "A team that signs off decisions", ar: "فريق يعتمد قراراته", id: "ipm", shot: "ipm/02-kanban-board.jpg" },
 ];
+// The YouTube channel
+const CHANNEL = "https://youtube.com/@algorithmbytes";
+const YT = {
+  en: {
+    nav: "YouTube", tag: "My YouTube channel", title: "I also teach it, in Arabic",
+    body: "On Algorithm Bytes I build complete projects in front of you, step by step, from the empty folder to a working product. The lessons are free and in Arabic.",
+    watch: "Watch the channel", sub: "Subscribe", stats: [["2,000+", "subscribers"], ["230+", "videos"], ["Free", "every lesson"]],
+    courses: [["Build a complete online store", "183 lessons"], ["Build a real-time chat app", "20 videos"]],
+  },
+  ar: {
+    nav: "يوتيوب", tag: "قناتي على يوتيوب", title: "وأعلّمها أيضاً، بالعربي",
+    body: "على قناة Algorithm Bytes أبني أمامك مشاريع كاملة خطوة بخطوة، من المجلد الفارغ حتى منتج يعمل. الدروس مجانية وبالعربية.",
+    watch: "شاهد القناة", sub: "اشترك", stats: [["+2,000", "مشترك"], ["+230", "فيديو"], ["مجاناً", "كل الدروس"]],
+    courses: [["بناء متجر إلكتروني كامل", "183 درساً"], ["بناء تطبيق دردشة فوري", "20 فيديو"]],
+  },
+};
+const COURSES = [["shop", "PLroxM4FSDWG3F0F51Ov6a2LcTulpMkv1Y"], ["chat", "PLroxM4FSDWG3CFyKNsd17fN8pgoFfNiHR"]];
+
 const T = {
   en: {
     dir: "ltr", other: "ar/", otherLabel: "عربي", otherLang: "ar", skip: "Skip to content", theme: "Switch light or dark theme", nav: "Sections",
@@ -43,6 +61,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const icon = (d) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const OUT = icon('<path d="M7 17 17 7M8 7h9v9"/>');
 const X = icon('<path d="M18 6 6 18M6 6l12 12"/>');
+const PLAY = '<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg>';
 const MOON = icon('<path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></g>');
 
 const byId = Object.fromEntries(scenes.map((s) => [s.id, s]));
@@ -70,14 +89,14 @@ function body(lang) {
     s.url && `<a class="link" href="${esc(s.url)}" target="_blank" rel="noopener">${t.visit} <bdi>${esc(s.url.replace("https://", ""))}</bdi>${OUT}</a>`,
     ...(s.links || []).map(([n, h]) => `<a class="link" href="${esc(h)}" target="_blank" rel="noopener"><bdi>${esc(n)}</bdi>${OUT}</a>`),
   ].filter(Boolean).join("");
-  const hero = c("start"), m = c("method"), sys = c("systems"), con = c("contact");
+  const y = YT[lang], hero = c("start"), m = c("method"), sys = c("systems"), con = c("contact");
   const rest = decks.filter((s) => !FEATURED.includes(s.id));
 
   return `<body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="wrap">
   <a class="name" href="#main">${lang === "ar" ? "أحمد جراد" : "Ahmad Jarad"}</a>
-  <nav aria-label="${t.nav}"><a href="#work">${t.work}</a><a href="#method">${t.method}</a><a href="#contact">${t.contact}</a></nav>
+  <nav aria-label="${t.nav}"><a href="#work">${t.work}</a><a class="yt-nav" href="#youtube">${PLAY}${y.nav}</a><a href="#method">${t.method}</a><a href="#contact">${t.contact}</a></nav>
   <div class="tools"><a class="lang" href="${t.other}" lang="${t.otherLang}" hreflang="${t.otherLang}">${t.otherLabel}</a><button type="button" class="round" id="theme" aria-label="${t.theme}">${MOON}</button></div>
 </div></header>
 
@@ -86,7 +105,7 @@ function body(lang) {
   <h1>${esc(hero.title)}</h1>
   <div class="hero-side">
     <p class="lead">${esc(hero.lead)}</p>
-    <div class="btns"><a class="btn main" href="#contact">${esc(con.eyebrow)}</a><a class="btn" href="${CV}" target="_blank" rel="noopener">${esc(hero.cv)}</a></div>
+    <div class="btns"><a class="btn main" href="#contact">${esc(con.eyebrow)}</a><a class="btn" href="#youtube">${PLAY}${y.tag}</a><a class="btn" href="${CV}" target="_blank" rel="noopener">${esc(hero.cv)}</a></div>
   </div>
 </section>
 
@@ -98,6 +117,21 @@ function body(lang) {
   </div>
   <div class="stage">${PICK.map((p, i) => img(p.shot, i ? 'loading="lazy"' : 'class="on" fetchpriority="high"')).join("")}</div>
 </section>
+
+<section class="yt wrap" id="youtube" aria-labelledby="yt-h"><div class="yt-box">
+  <div class="yt-text">
+    <p class="yt-who"><img src="${base}shots/yt/avatar.webp" alt="" width="176" height="176" loading="lazy"><span><bdi>Algorithm Bytes</bdi><small>${y.tag}</small></span></p>
+    <h2 id="yt-h">${y.title}</h2>
+    <p class="lead">${y.body}</p>
+    <dl class="stats">${y.stats.map(([b, x]) => `<div><dt>${x}</dt><dd><bdi>${b}</bdi></dd></div>`).join("")}</dl>
+    <div class="btns"><a class="btn main" href="${CHANNEL}" target="_blank" rel="noopener">${PLAY}${y.watch}</a><a class="btn" href="${CHANNEL}?sub_confirmation=1" target="_blank" rel="noopener">${y.sub}</a></div>
+  </div>
+  <div class="yt-courses">${COURSES.map(([img, list], i) => `
+    <a href="https://www.youtube.com/playlist?list=${list}" target="_blank" rel="noopener">
+      <span class="yt-thumb"><img src="${base}shots/yt/${img}.webp" alt="" width="640" height="360" loading="lazy">${PLAY}</span>
+      <b>${y.courses[i][0]}</b><small>${y.courses[i][1]}</small></a>`).join("")}
+  </div>
+</div></section>
 
 <section class="work wrap" id="work" aria-labelledby="work-h">
   <h2 id="work-h">${t.selected}</h2>
