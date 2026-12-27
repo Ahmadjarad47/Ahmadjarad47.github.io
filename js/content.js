@@ -159,7 +159,7 @@ export const scenes = [
     },
   },
   {
-    id: "rawaq", type: "deck", group: "clients", shots: "rawaq", max: 7, pick: [1, 2, 3, 9, 6, 7, 13], accent: "#8a5a2b", note: "real",
+    id: "rawaq", type: "deck", group: "clients", shots: "rawaq", max: 7, pick: [1, 2, 3, 9, 6, 7, 13], accent: "#8a5a2b", note: "real", url: "https://riwaqku.com",
     en: {
       eyebrow: "Kuwait · door factory",
       title: "Rawaq",
