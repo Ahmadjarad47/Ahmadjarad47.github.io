@@ -40,6 +40,11 @@ const YT = {
 };
 const COURSES = [["shop", "PLroxM4FSDWG3F0F51Ov6a2LcTulpMkv1Y"], ["chat", "PLroxM4FSDWG3CFyKNsd17fN8pgoFfNiHR"]];
 
+// Systems first built for a government body (never named here)
+const GOV = { en: "Built for a government body. In official use today, and we are still working on it.", ar: "بُني لجهة حكومية، ويعمل اليوم بشكل رسمي، وما زلنا نشتغل عليه." };
+const WHATSAPP = "+4915207610021";
+const WA = { en: { btn: "WhatsApp", note: "Messages only, on WhatsApp" }, ar: { btn: "واتساب", note: "التواصل على الرقم عبر واتساب فقط" } };
+
 const T = {
   en: {
     dir: "ltr", other: "ar/", otherLabel: "عربي", otherLang: "ar", skip: "Skip to content", theme: "Switch light or dark theme", nav: "Sections",
@@ -140,6 +145,7 @@ function body(lang) {
       <p class="meta">${esc(x.eyebrow)}</p>
       <h3>${esc(x.title)}</h3>
       <p class="sub">${esc(x.sub)}</p>
+      ${s.gov ? `<p class="gov">${GOV[lang]}</p>` : ""}
       <p>${esc(x.body)}</p>
       <div class="links">${links(s)}</div>
     </div>
@@ -156,7 +162,7 @@ function body(lang) {
     <article class="row" id="${s.id}">
       ${img(LEAD[s.id])}
       <div><h3><button type="button" data-open="${s.id}">${esc(x.title)}</button></h3><p class="meta">${esc(x.eyebrow)}</p></div>
-      <p>${esc(x.sub)}</p>
+      <div><p>${esc(x.sub)}</p>${s.gov ? `<p class="gov">${GOV[lang]}</p>` : ""}</div>
     </article>`; }).join("")}
   </div>
 </section>
@@ -175,6 +181,7 @@ function body(lang) {
 <footer class="contact" id="contact"><div class="wrap">
   <h2>${esc(con.title)}</h2>
   <p class="lead">${esc(con.body)}</p>
+  <div class="wa"><a class="btn main" href="https://wa.me/${WHATSAPP.slice(1)}" target="_blank" rel="noopener">${WA[lang].btn} <bdi dir="ltr">${WHATSAPP}</bdi></a><span>${WA[lang].note}</span></div>
   <div class="mail"><a href="mailto:${con.email}" dir="ltr">${con.email}</a><button type="button" class="btn" id="copy" data-mail="${con.email}" data-done="${t.copied}">${t.copy}</button></div>
   <div class="foot"><p>${esc(con.foot)}</p><div class="links">${con.links.map(([n, h]) => `<a class="link" href="${esc(h)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</div></div>
 </div></footer>
@@ -183,7 +190,7 @@ function body(lang) {
 ${decks.map((s) => { const x = s[lang]; return `<dialog id="d-${s.id}" aria-labelledby="dt-${s.id}">
   <div class="d-head"><h2 id="dt-${s.id}">${esc(x.title)}</h2><button type="button" class="round" data-close aria-label="${t.close}">${X}</button></div>
   <div class="d-body">
-    <p class="meta">${esc(x.eyebrow)}</p><p class="sub">${esc(x.sub)}</p><p class="d-copy">${esc(x.body)}</p>
+    <p class="meta">${esc(x.eyebrow)}</p><p class="sub">${esc(x.sub)}</p>${s.gov ? `<p class="gov">${GOV[lang]}</p>` : ""}<p class="d-copy">${esc(x.body)}</p>
     ${stats(s)}<div class="links">${links(s)}</div>
     <p class="meta d-note">${t.note[s.note] || ""}</p>
     ${gallery(s).map((g) => `<figure${g.h > g.w ? ' class="tall"' : ""}><img loading="lazy" src="${base}${esc(g.src)}" alt="" width="${g.w}" height="${g.h}"><figcaption>${esc(g[lang] || g.en)}</figcaption></figure>`).join("")}

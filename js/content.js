@@ -106,7 +106,7 @@ export const scenes = [
     },
   },
   {
-    id: "itqan", type: "deck", group: "raad", shots: "itqan", max: 8, pick: [2, 3, 4, 9, 6, 5, 8, 1], accent: "#1f7a52", note: "real",
+    id: "itqan", gov: true, type: "deck", group: "raad", shots: "itqan", max: 8, pick: [2, 3, 4, 9, 6, 5, 8, 1], accent: "#1f7a52", note: "real",
     links: [["itqan-backend", "https://github.com/Ahmadjarad47/itqan-backend"], ["itqan-web", "https://github.com/Ahmadjarad47/itqan-web"]],
     en: {
       eyebrow: "Raad · manufacturing planning · open source",
@@ -124,7 +124,7 @@ export const scenes = [
     },
   },
   {
-    id: "ipm", type: "deck", group: "raad", shots: "ipm", max: 8, pick: [1, 2, 4, 9, 3, 6, 7, 18], accent: "#3b5bdb", note: "real",
+    id: "ipm", gov: true, type: "deck", group: "raad", shots: "ipm", max: 8, pick: [1, 2, 4, 9, 3, 6, 7, 18], accent: "#3b5bdb", note: "real",
     links: [["ipm-backend", "https://github.com/Ahmadjarad47/ipm-backend"], ["ipm-web", "https://github.com/Ahmadjarad47/ipm-web"]],
     en: {
       eyebrow: "Raad · project management · open source",
@@ -142,7 +142,7 @@ export const scenes = [
     },
   },
   {
-    id: "hr", type: "deck", group: "raad", shots: "hr", max: 6, pick: [2, 1, 3, 6, 4, 8], accent: "#1f7a52", note: "real",
+    id: "hr", gov: true, type: "deck", group: "raad", shots: "hr", max: 6, pick: [2, 1, 3, 6, 4, 8], accent: "#1f7a52", note: "real",
     en: {
       eyebrow: "Raad · HR and operations · core contributor",
       title: "Raad HR",

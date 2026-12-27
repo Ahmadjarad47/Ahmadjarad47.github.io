@@ -143,7 +143,14 @@ h1 { font-size: clamp(40px, 6.200vw, 80px); line-height: 1.03; }
 .row h3 { font-size: 22px; }
 .row h3 button::after { content: ""; position: absolute; inset: 0; }
 .row:hover h3 { color: var(--primary); }
-.row > p { color: var(--text-muted); }
+.row > div p:not(.meta) { color: var(--text-muted); }
+.gov { border-inline-start: 3px solid var(--accent); padding-inline-start: 12px; font-size: 15px; font-weight: 500; line-height: 1.6; }
+.case-text > p.gov, .row .gov, .d-body .gov { color: var(--text); }
+.row .gov { margin-block-start: 8px; }
+.d-body .gov { margin-block-end: 12px; }
+.wa { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-block-start: 36px; color: var(--silver); font-size: 15px; }
+.wa .btn { gap: 10px; min-height: 54px; font-size: 18px; background: var(--white); border-color: var(--white); color: var(--ink); }
+.wa .btn:hover { background: #ffffff; }
 
 /* ---------- method, covered, contact ---------- */
 .method { background: var(--surface-sunken); padding-block: clamp(72px, 9vw, 120px); }
@@ -165,7 +172,7 @@ h1 { font-size: clamp(40px, 6.200vw, 80px); line-height: 1.03; }
 .contact::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--pattern) 0 0 / 96px; opacity: .05; }
 .contact h2 { font-size: clamp(32px, 4.600vw, 60px); max-width: 15em; margin-block-end: 20px; }
 .contact .lead, .contact .foot { color: var(--silver); }
-.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-block: 36px 88px; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-block: 24px 88px; }
 .mail a { font-size: clamp(20px, 2.600vw, 32px); font-weight: 600; color: var(--white); text-underline-offset: 8px; text-decoration-thickness: 1px; }
 .contact .btn { border-color: rgba(255, 255, 255, .3); }
 .contact .btn:hover { background: rgba(255, 255, 255, .1); }
@@ -204,7 +211,7 @@ figcaption { margin-block-start: 10px; color: var(--text-muted); font-size: 16px
   .top .wrap { gap: 16px; min-height: 60px; }
   .top nav a:not(:last-child):not(.yt-nav) { display: none; }
   .yt-courses { grid-template-columns: minmax(0, 1fr); }
-  .row > p { font-size: 15px; line-height: 1.55; }
+  .row > div p:not(.meta) { font-size: 15px; line-height: 1.55; }
   .shot-tag { inset-block-end: 8px; inset-inline-end: 8px; font-size: 14px; padding: 5px 10px; }
   .stats { gap: 14px 28px; }
   .mail { margin-block-end: 56px; }
