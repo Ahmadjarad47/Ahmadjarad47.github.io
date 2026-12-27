@@ -10,7 +10,7 @@ const FEATURED = ["rawaq", "itqan", "jawhara", "ipm"];
 // Lead screen of each project; a 1000px copy of it lives in shots/sm/ (see README)
 const LEAD = {
   rawaq: "rawaq/01-public-home.jpg", itqan: "itqan/03-bom-tree-diagram.jpg", jawhara: "jawhara-admin/01-admin-dashboard.jpg", ipm: "ipm/01-dashboard.jpg",
-  hr: "hr/06-org-chart.jpg", medical: "medical/01-home.jpg", psychofitry: "psychofitry-app/01-doctor-dashboard.jpg", netinv: "netinv/02-topology-editor.jpg",
+  hr: "hr/06-org-chart.jpg", medical: "medical/01-home.jpg", netinv: "netinv/02-topology-editor.jpg",
   safarplus: "safarplus/03-trips-list.jpg", bydshare: "bydshare/08-headunit-mirror.jpg", routerlens: "routerlens/02-dashboard-light.png",
   corsa: "corsa/01-home.jpg", algobytes: "algobytes/05-permission-graph.jpg",
 };
@@ -18,7 +18,7 @@ const LEAD = {
 const PICK = [
   { en: "A factory", ar: "مصنع", id: "rawaq", shot: "rawaq/02-configurator-3d-walnut.jpg" },
   { en: "An online store", ar: "متجر إلكتروني", id: "jawhara", shot: "jawhara/01-home.jpg" },
-  { en: "A clinic", ar: "عيادة", id: "psychofitry", shot: "psychofitry/01-home.jpg" },
+  { en: "A medical lab", ar: "مخبر طبي", id: "medical", shot: "medical/05-tests-catalog.jpg" },
   { en: "A transport company", ar: "شركة نقل", id: "safarplus", shot: "safarplus/02-company-dashboard.jpg" },
   { en: "A team that signs off decisions", ar: "فريق يعتمد قراراته", id: "ipm", shot: "ipm/02-kanban-board.jpg" },
 ];

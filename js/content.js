@@ -4,12 +4,12 @@
 export const seo = {
   en: {
     title: "Ahmad Jarad · Freelance Developer of Business Systems, Online Stores and Apps",
-    description: "I build the software businesses run on: factory planning, online stores, clinic booking, project approvals and mobile apps, Arabic first. Walk through 13 real systems, screen by screen.",
+    description: "I build the software businesses run on: factory planning, online stores, medical labs, project approvals and mobile apps, Arabic first. Walk through 12 real systems, screen by screen.",
     ogTitle: "Ahmad Jarad · The software your business runs on",
   },
   ar: {
     title: "أحمد جراد · مطوّر أنظمة أعمال ومتاجر إلكترونية وتطبيقات بالعربية",
-    description: "أبني البرمجيات التي تدير بها شركتك يومها: تخطيط المصانع، المتاجر الإلكترونية، حجز العيادات، موافقات المشاريع وتطبيقات الجوال، بالعربية أولاً. تجوّل في 13 نظاماً حقيقياً شاشةً بشاشة.",
+    description: "أبني البرمجيات التي تدير بها شركتك يومها: تخطيط المصانع، المتاجر الإلكترونية، المخابر الطبية، موافقات المشاريع وتطبيقات الجوال، بالعربية أولاً. تجوّل في 12 نظاماً حقيقياً شاشةً بشاشة.",
     ogTitle: "أحمد جراد · البرمجيات التي تدير بها عملك",
   },
 };
@@ -66,16 +66,16 @@ export const scenes = [
     en: {
       eyebrow: "Ahmad Jarad · freelance software developer, Damascus",
       title: "I build the software your business runs on",
-      lead: "Factories plan production, stores take payments, clinics book sessions and teams sign off decisions on systems I built. Most of them speak Arabic first, and every screen on this page is real.",
+      lead: "Factories plan production, stores take payments, labs deliver results and teams sign off decisions on systems I built. Most of them speak Arabic first, and every screen on this page is real.",
       cta: "Walk through the systems", cv: "Download my CV",
-      facts: [["13", "systems you can walk through below"], ["4", "client platforms live right now"], ["4,000+", "automatic checks guarding this year's work"]],
+      facts: [["12", "systems you can walk through below"], ["4", "client platforms live right now"], ["4,000+", "automatic checks guarding this year's work"]],
     },
     ar: {
       eyebrow: "أحمد جراد · مطوّر برمجيات مستقل، دمشق",
       title: "أبني البرمجيات التي يدور عليها عملك",
-      lead: "مصانع تخطط إنتاجها، ومتاجر تقبض مدفوعاتها، وعيادات تحجز جلساتها، وفرق تعتمد قراراتها، كلها على أنظمة بنيتها. أغلبها يتحدث العربية أولاً، وكل شاشة في هذه الصفحة حقيقية.",
+      lead: "مصانع تخطط إنتاجها، ومتاجر تقبض مدفوعاتها، ومخابر تسلّم نتائجها، وفرق تعتمد قراراتها، كلها على أنظمة بنيتها. أغلبها يتحدث العربية أولاً، وكل شاشة في هذه الصفحة حقيقية.",
       cta: "تجوّل في الأنظمة", cv: "حمّل سيرتي الذاتية",
-      facts: [["13", "نظاماً تتجول فيه بالأسفل"], ["4", "منصات لعملاء تعمل الآن"], ["+4,000", "فحص آلي يحرس أعمال هذا العام"]],
+      facts: [["12", "نظاماً تتجول فيه بالأسفل"], ["4", "منصات لعملاء تعمل الآن"], ["+4,000", "فحص آلي يحرس أعمال هذا العام"]],
     },
   },
   {
@@ -208,23 +208,6 @@ export const scenes = [
       sub: "أطباء ومرضى ومخابر وشركات تأمين في بوابة واحدة",
       body: "بنيتُ النظام الذي يقف خلف موقع المخبر: طلبات التحاليل ونتائجها، وموافقات التأمين، وحسابات المخابر، وصفحات بعدة لغات، ودردشة مباشرة بين المرضى والفريق.",
       stats: [["5", "أنواع من المستخدمين"], ["يعمل", "على syrian-medical.tech"]],
-    },
-  },
-  {
-    id: "psychofitry", type: "deck", group: "clients", shots: ["psychofitry", "psychofitry-app"], mix: 1, max: 6, accent: "#7048e8", note: "mixed", url: "https://psychofitry.com",
-    en: {
-      eyebrow: "Online therapy · live",
-      title: "Psychofitry",
-      sub: "Therapy booked, paid for and held online",
-      body: "Patients choose a therapist and a time, pay, and join the video session from their browser. Therapists manage their hours and patient records, and the team runs payments, courses and support chat from one dashboard.",
-      stats: [["3", "portals: patient, therapist, admin"], ["2", "video providers supported"]],
-    },
-    ar: {
-      eyebrow: "علاج نفسي عبر الإنترنت · يعمل الآن",
-      title: "سايكوفطري",
-      sub: "جلسات علاج تُحجز وتُدفع وتُعقد عبر الإنترنت",
-      body: "يختار المريض معالجه وموعده، ويدفع، ويدخل جلسة الفيديو من متصفحه. ويدير المعالج ساعات عمله وسجلات مرضاه، ويدير الفريق المدفوعات والدورات ودردشة الدعم من لوحة واحدة.",
-      stats: [["3", "بوابات: مريض ومعالج وإدارة"], ["2", "مزوّدا فيديو"]],
     },
   },
   {
