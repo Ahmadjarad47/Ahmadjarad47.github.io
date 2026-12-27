@@ -66,14 +66,14 @@ export const scenes = [
     en: {
       eyebrow: "Ahmad Jarad · freelance software developer, Damascus",
       title: "I build the software your business runs on",
-      lead: "Factories plan production, stores take payments, clinics book sessions and teams sign off decisions on systems I built. Most of them speak Arabic first, and every screen floating around you is real.",
+      lead: "Factories plan production, stores take payments, clinics book sessions and teams sign off decisions on systems I built. Most of them speak Arabic first, and every screen on this page is real.",
       cta: "Walk through the systems", cv: "Download my CV",
       facts: [["13", "systems you can walk through below"], ["4", "client platforms live right now"], ["4,000+", "automatic checks guarding this year's work"]],
     },
     ar: {
       eyebrow: "أحمد جراد · مطوّر برمجيات مستقل، دمشق",
       title: "أبني البرمجيات التي يدور عليها عملك",
-      lead: "مصانع تخطط إنتاجها، ومتاجر تقبض مدفوعاتها، وعيادات تحجز جلساتها، وفرق تعتمد قراراتها، كلها على أنظمة بنيتها. أغلبها يتحدث العربية أولاً، وكل شاشة تطفو حولك حقيقية.",
+      lead: "مصانع تخطط إنتاجها، ومتاجر تقبض مدفوعاتها، وعيادات تحجز جلساتها، وفرق تعتمد قراراتها، كلها على أنظمة بنيتها. أغلبها يتحدث العربية أولاً، وكل شاشة في هذه الصفحة حقيقية.",
       cta: "تجوّل في الأنظمة", cv: "حمّل سيرتي الذاتية",
       facts: [["13", "نظاماً تتجول فيه بالأسفل"], ["4", "منصات لعملاء تعمل الآن"], ["+4,000", "فحص آلي يحرس أعمال هذا العام"]],
     },
