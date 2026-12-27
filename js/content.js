@@ -161,14 +161,14 @@ export const scenes = [
   {
     id: "rawaq", type: "deck", group: "clients", shots: "rawaq", max: 7, pick: [1, 2, 3, 9, 6, 7, 13], accent: "#8a5a2b", note: "real",
     en: {
-      eyebrow: "Kuwait · door factory · in development",
+      eyebrow: "Kuwait · door factory",
       title: "Rawaq",
       sub: "Customers design their door in 3D, and the factory runs on that same order",
       body: "On the public site a buyer picks the material, colour and size of a door, turns it around in 3D and gets a delivery estimate. Behind it the factory follows the same order through quotes, materials, production stations, quality checks and delivery, and every door ships with a QR warranty sticker.",
       stats: [["27", "factory modules planned and built"], ["1", "order flow from website to installation"], ["1,800+", "automatic checks"]],
     },
     ar: {
-      eyebrow: "الكويت · مصنع أبواب · قيد التطوير",
+      eyebrow: "الكويت · مصنع أبواب",
       title: "رواق",
       sub: "العميل يصمم بابه بثلاثة أبعاد، والمصنع يعمل على الطلب نفسه",
       body: "على الموقع العام يختار المشتري مادة الباب ولونه ومقاسه، ويقلّبه بثلاثة أبعاد، ويعرف موعد التسليم المتوقع. وخلفه يتابع المصنع الطلب نفسه عبر عروض الأسعار والمواد ومحطات الإنتاج وفحوص الجودة والتسليم، ويخرج كل باب بملصق ضمان QR.",
