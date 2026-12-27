@@ -1,6 +1,7 @@
 // Rebuilds the <body> of index.html and ar/index.html from js/content.js and js/shots.js.
 // The <head> of each page is left alone: edit it by hand.   Run: node build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { scenes, captions } from "./js/content.js";
 import { shots } from "./js/shots.js";
 
@@ -36,6 +37,8 @@ const T = {
   },
 };
 
+// Changes with the file, so returning visitors never get an old cached copy
+const ver = (f) => f + "?v=" + createHash("sha1").update(readFileSync(f, "utf8").replace(/\r\n/g, "\n")).digest("hex").slice(0, 8);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const icon = (d) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const OUT = icon('<path d="M7 17 17 7M8 7h9v9"/>');
@@ -152,7 +155,7 @@ ${decks.map((s) => { const x = s[lang]; return `<dialog id="d-${s.id}" aria-labe
     ${gallery(s).map((g) => `<figure${g.h > g.w ? ' class="tall"' : ""}><img loading="lazy" src="${base}${esc(g.src)}" alt="" width="${g.w}" height="${g.h}"><figcaption>${esc(g[lang] || g.en)}</figcaption></figure>`).join("")}
   </div>
 </dialog>`; }).join("\n")}
-<script src="${base}js/app.js" defer></script>
+<script src="${base}${ver("js/app.js")}" defer></script>
 </body>
 </html>
 `;
@@ -161,5 +164,5 @@ ${decks.map((s) => { const x = s[lang]; return `<dialog id="d-${s.id}" aria-labe
 if (process.argv[2] === "--leads") console.log([...new Set([...Object.values(LEAD), ...PICK.map((p) => p.shot)])].map((p) => `shots/${p}|${small(p)}`).join("\n"));
 else for (const [file, lang] of [["index.html", "en"], ["ar/index.html", "ar"]]) {
   const html = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-  writeFileSync(file, html.slice(0, html.indexOf("</head>") + 8) + body(lang));
+  writeFileSync(file, html.slice(0, html.indexOf("</head>") + 8).replace(/styles\.css(\?v=\w+)?/, ver("styles.css")) + body(lang));
 }
